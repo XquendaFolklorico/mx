@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa de Mano | XXIV Aniversario Xquenda</title>
+  <meta name="description" content="Programa de mano digital - XXIV Aniversario de Xquenda Grupo Folklórico Mexicano." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tipografías Google Fonts: Cinzel (Editorial/Escénica) y Plus Jakarta Sans (Lectura móvil) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            stage: {
+              bg: '#080706',
+              shell: '#110f0d',
+              card: '#171412',
+              gold: '#d4af37',
+              goldLight: '#e8cfa0',
+              carmin: '#8b1e2f',
+              jade: '#1e4d3b',
+              bone: '#f3efe6',
+              muted: '#a69f91'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Textura sutil tipo papel artesanal oscuro */
+    .bg-telar {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    /* Doble filete dorado estilo programa de teatro de gala */
+    .gala-frame {
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: inset 0 0 0 3px #171412, inset 0 0 0 4px rgba(212, 175, 55, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-stage-bg text-stage-bone font-sans antialiased flex justify-center min-h-screen selection:bg-stage-carmin selection:text-stage-bone">
+
+  <!-- Contenedor principal Mobile-First (480px máx centrado en escritorio) -->
+  <main class="w-full max-w-[480px] bg-stage-shell bg-telar min-h-screen shadow-2xl shadow-black border-x border-stage-gold/15 pb-12 relative">
+
+    <!-- ==========================================
+         PORTADA / CABECERA CLÁSICA DE GALA
+         ========================================== -->
+    <header class="relative text-center px-6 pt-8 pb-6 bg-gradient-to-b from-[#231014] via-[#171310] to-stage-shell border-b border-stage-gold/25 overflow-hidden">
+      <!-- Filete superior dorado -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-stage-carmin via-stage-gold to-stage-carmin"></div>
+
+      <!-- Ornamento superior clásico -->
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="h-px w-8 bg-stage-gold/40"></span>
+        <span class="inline-block font-display text-[10px] font-semibold tracking-[0.28em] uppercase text-stage-goldLight">
+          Programa de Mano
+        </span>
+        <span class="h-px w-8 bg-stage-gold/40"></span>
+      </div>
+
+      <!-- Logo de Xquenda -->
+      <img 
+        src="img/logo-xquenda-blanco.png" 
+        alt="Logo Xquenda" 
+        class="max-w-[105px] h-auto mx-auto mb-3.5 drop-shadow"
+        onerror="this.style.display='none'"
+      />
+
+      <h1 class="font-display text-2xl sm:text-[28px] font-bold tracking-[0.08em] text-stage-goldLight leading-tight">
+        XXIV ANIVERSARIO
+      </h1>
+      <p class="font-serif italic text-base sm:text-lg text-stage-bone/90 mt-1 tracking-wide">
+        Xquenda Grupo Folklórico Mexicano
+      </p>
+
+      <!-- Ornamento divisor clásico -->
+      <div class="flex items-center justify-center gap-2.5 mt-4 text-stage-gold/70" aria-hidden="true">
+        <span class="h-px w-12 bg-gradient-to-r from-transparent to-stage-gold/50"></span>
+        <svg class="w-4 h-4 text-stage-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+        </svg>
+        <span class="h-px w-12 bg-gradient-to-l from-transparent to-stage-gold/50"></span>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         NAVEGACIÓN RÁPIDA FIJA (STICKY PILLS)
+         ========================================== -->
+    <nav aria-label="Navegación por estados" class="sticky top-0 z-40 bg-stage-shell/95 backdrop-blur-md border-b border-stage-gold/20 px-3 py-2.5 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <a href="#guerrero" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-gold text-stage-bg border-stage-gold">
+        I. Guerrero
+      </a>
+      <a href="#sinaloa" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-card text-stage-muted border-stage-gold/20 hover:text-stage-goldLight">
+        II. Sinaloa
+      </a>
+      <a href="#tierra-caliente" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-card text-stage-muted border-stage-gold/20 hover:text-stage-goldLight">
+        III. Tierra Caliente
+      </a>
+      <a href="#nuevo-leon" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-card text-stage-muted border-stage-gold/20 hover:text-stage-goldLight">
+        IV. Nuevo León
+      </a>
+      <a href="#viejitos" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-card text-stage-muted border-stage-gold/20 hover:text-stage-goldLight">
+        V. Viejitos
+      </a>
+      <a href="#nayarit" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-card text-stage-muted border-stage-gold/20 hover:text-stage-goldLight">
+        VI. Nayarit
+      </a>
+      <a href="#yucatan" class="nav-pill shrink-0 text-xs font-medium tracking-wide px-3.5 py-1.5 rounded-full border transition bg-stage-card text-stage-muted border-stage-gold/20 hover:text-stage-goldLight">
+        VII. Yucatán
+      </a>
+    </nav>
+
+    <!-- ==========================================
+         LISTADO DE BLOQUES / ESTADOS (31 SONES)
+         ========================================== -->
+    <section class="px-4 pt-5 pb-3 flex flex-col gap-5">
+
+      <!-- I. GUERRERO -->
+      <article id="guerrero" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-stage-carmin/20 via-stage-gold/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">I</span>
+          <img 
+            src="img/aniversario24/guerrero.webp" 
+            alt="Pareja de Guerrero Costa" 
+            loading="eager"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-stage-carmin/15 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M16 46c6-12 26-12 32 0" stroke-linecap="round"/>
+                <path d="M22 24a6 6 0 1012 0 6 6 0 00-12 0zM38 22a5 5 0 1010 0 5 5 0 00-10 0z"/>
+                <path d="M12 46h40M34 15l14-4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Pareja · Guerrero Costa</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">GUERRERO</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Región Costa</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">8 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">01</span>
+              <span class="text-sm text-stage-bone">Por los caminos del sur</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">02</span>
+              <span class="text-sm text-stage-bone">El Palomo</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">03</span>
+              <span class="text-sm text-stage-bone">Son número dos</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">04</span>
+              <span class="text-sm text-stage-bone">Circuito azul</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">05</span>
+              <span class="text-sm text-stage-bone">Teresita</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">06</span>
+              <span class="text-sm text-stage-bone">Popurrí Pato, Zopilote y Las Iguanas</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">07</span>
+              <span class="text-sm text-stage-bone">El Tecolotico</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">08</span>
+              <span class="text-sm text-stage-bone">La Rabia</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Separador clásico de gala -->
+      <div class="flex items-center justify-center gap-3 py-0.5 opacity-60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-stage-gold/40"></span>
+        <span class="text-stage-gold text-[10px]">❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-stage-gold/40"></span>
+      </div>
+
+      <!-- II. SINALOA -->
+      <article id="sinaloa" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-stage-carmin/20 via-stage-gold/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">II</span>
+          <img 
+            src="img/aniversario24/sinaloa.webp" 
+            alt="Pareja de Sinaloa Costa" 
+            loading="lazy"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-stage-carmin/15 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 44c10-18 30-18 40 0" stroke-linecap="round"/>
+                <circle cx="32" cy="22" r="6"/>
+                <path d="M14 44h36" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Pareja · Sinaloa Costa</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">SINALOA</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Sinaloa Costa</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">3 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">09</span>
+              <span class="text-sm text-stage-bone">El Comanche</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">10</span>
+              <span class="text-sm text-stage-bone">El Gallito</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">11</span>
+              <span class="text-sm text-stage-bone">El Coyote</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Separador clásico de gala -->
+      <div class="flex items-center justify-center gap-3 py-0.5 opacity-60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-stage-gold/40"></span>
+        <span class="text-stage-gold text-[10px]">❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-stage-gold/40"></span>
+      </div>
+
+      <!-- III. MICHOACÁN TIERRA CALIENTE -->
+      <article id="tierra-caliente" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-stage-jade/25 via-stage-gold/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">III</span>
+          <img 
+            src="img/aniversario24/tierra-caliente.webp" 
+            alt="Pareja de Michoacán Tierra Caliente" 
+            loading="lazy"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-stage-jade/20 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 18h28M24 14h16v4H24z" stroke-linecap="round"/>
+                <circle cx="32" cy="28" r="6"/>
+                <path d="M20 48c4-10 20-10 24 0" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Pareja · Michoacán Tierra Caliente</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">MICHOACÁN</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Tierra Caliente</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">4 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">12</span>
+              <span class="text-sm text-stage-bone">La Media Calandria</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">13</span>
+              <span class="text-sm text-stage-bone">La Morisqueta</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">14</span>
+              <span class="text-sm text-stage-bone">El Relámpago</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">15</span>
+              <span class="text-sm text-stage-bone">Son de los Capires</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Separador clásico de gala -->
+      <div class="flex items-center justify-center gap-3 py-0.5 opacity-60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-stage-gold/40"></span>
+        <span class="text-stage-gold text-[10px]">❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-stage-gold/40"></span>
+      </div>
+
+      <!-- IV. NUEVO LEÓN -->
+      <article id="nuevo-leon" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-amber-900/25 via-stage-gold/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">IV</span>
+          <img 
+            src="img/aniversario24/nuevo-leon.webp" 
+            alt="Pareja de Nuevo León" 
+            loading="lazy"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-amber-900/20 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 36a14 14 0 0128 0H18z" stroke-linecap="round"/>
+                <path d="M32 36v-12M25 36l-4-10M39 36l4-10" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Pareja · Nuevo León</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">NUEVO LEÓN</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Polka y Chotis</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">2 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">16</span>
+              <span class="text-sm text-stage-bone">El Recreo</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">17</span>
+              <span class="text-sm text-stage-bone">La Loba</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Separador clásico de gala -->
+      <div class="flex items-center justify-center gap-3 py-0.5 opacity-60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-stage-gold/40"></span>
+        <span class="text-stage-gold text-[10px]">❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-stage-gold/40"></span>
+      </div>
+
+      <!-- V. MICHOACÁN (DANZA DE LOS VIEJITOS) -->
+      <article id="viejitos" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-stage-jade/25 via-stage-gold/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">V</span>
+          <img 
+            src="img/aniversario24/viejitos.webp" 
+            alt="Danza de los Viejitos de Michoacán" 
+            loading="lazy"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-stage-jade/20 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="32" cy="26" r="10"/>
+                <path d="M16 20h32M28 28c2 2 6 2 8 0" stroke-linecap="round"/>
+                <path d="M44 34v18a3 3 0 006 0" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Danza de los Viejitos</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">MICHOACÁN</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Danza de los Viejitos · Región Lacustre</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">5 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">18</span>
+              <span class="text-sm text-stage-bone">Viejitos (Entrada)</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">19</span>
+              <span class="text-sm text-stage-bone">Primer Son</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">20</span>
+              <span class="text-sm text-stage-bone">Segundo Son</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">21</span>
+              <span class="text-sm text-stage-bone">El Tren</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">22</span>
+              <span class="text-sm text-stage-bone">Salida</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Separador clásico de gala -->
+      <div class="flex items-center justify-center gap-3 py-0.5 opacity-60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-stage-gold/40"></span>
+        <span class="text-stage-gold text-[10px]">❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-stage-gold/40"></span>
+      </div>
+
+      <!-- VI. NAYARIT -->
+      <article id="nayarit" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-stage-carmin/20 via-stage-gold/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">VI</span>
+          <img 
+            src="img/aniversario24/nayarit.webp" 
+            alt="Pareja mestiza de Nayarit" 
+            loading="lazy"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-stage-carmin/15 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M16 44c8-16 24-16 32 0" stroke-linecap="round"/>
+                <circle cx="26" cy="22" r="5"/>
+                <circle cx="40" cy="22" r="5"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Pareja Mestiza · Nayarit</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">NAYARIT</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Sones Mestizos</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">4 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">23</span>
+              <span class="text-sm text-stage-bone">Arcos y Coamecate</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">24</span>
+              <span class="text-sm text-stage-bone">El Gallito</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">25</span>
+              <span class="text-sm text-stage-bone">El Ardillo</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">26</span>
+              <span class="text-sm text-stage-bone">Los Bules y Diablos</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Separador clásico de gala -->
+      <div class="flex items-center justify-center gap-3 py-0.5 opacity-60" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-stage-gold/40"></span>
+        <span class="text-stage-gold text-[10px]">❖</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-stage-gold/40"></span>
+      </div>
+
+      <!-- VII. YUCATÁN -->
+      <article id="yucatan" class="region-card scroll-mt-16 bg-stage-card gala-frame rounded-xl overflow-hidden shadow-xl">
+        <div class="relative pt-4 pb-2 px-4 flex flex-col items-center justify-end bg-gradient-to-b from-stage-gold/20 via-stage-carmin/5 to-transparent min-h-[135px]">
+          <span class="absolute top-3 left-3.5 font-display text-[11px] tracking-[0.2em] text-stage-gold/60">VII</span>
+          <img 
+            src="img/aniversario24/yucatan.webp" 
+            alt="Pareja de Jarana de Yucatán" 
+            loading="lazy"
+            class="max-w-[130px] max-h-[155px] w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.75)]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden flex-col items-center justify-center py-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-stage-gold/15 border border-stage-gold/30 flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-stage-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="20" y="24" width="12" height="24" rx="2"/>
+                <path d="M38 22l-4-8M46 22l4-8M38 26h8v22h-8z" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] text-stage-muted tracking-widest uppercase">Pareja Jarana · Yucatán</span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2">
+          <div class="border-b border-stage-gold/20 pb-3 mb-3.5 flex items-baseline justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-stage-goldLight tracking-[0.06em]">YUCATÁN</h2>
+              <p class="font-serif italic text-sm text-stage-muted mt-0.5">Jarana Yucateca</p>
+            </div>
+            <span class="text-[10px] font-display tracking-widest uppercase text-stage-gold bg-stage-gold/10 border border-stage-gold/25 px-2.5 py-0.5 rounded">5 piezas</span>
+          </div>
+
+          <ol class="flex flex-col gap-2">
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">27</span>
+              <span class="text-sm text-stage-bone">Mujeres que se pintan</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">28</span>
+              <span class="text-sm text-stage-bone">Angaripola</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">29</span>
+              <span class="text-sm text-stage-bone">A zapatear</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">30</span>
+              <span class="text-sm text-stage-bone">Chinito Koy Koy</span>
+            </li>
+            <li class="flex items-baseline gap-3 px-2 py-1">
+              <span class="font-display font-semibold text-xs text-stage-gold min-w-[1.5rem]">31</span>
+              <span class="text-sm text-stage-bone">El Ferrocarril</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ==========================================
+         PIE DE PÁGINA / CRÉDITOS CLÁSICOS
+         ========================================== -->
+    <footer class="mt-6 px-6 pt-7 border-t border-stage-gold/20 text-center relative">
+      <div class="flex items-center justify-center gap-2.5 mb-3 text-stage-gold/70" aria-hidden="true">
+        <span class="h-px w-8 bg-stage-gold/30"></span>
+        <span class="text-xs">❖</span>
+        <span class="h-px w-8 bg-stage-gold/30"></span>
+      </div>
+      <p class="font-display text-sm font-bold text-stage-goldLight tracking-[0.14em]">
+        XQUENDA GRUPO FOLKLÓRICO MEXICANO
+      </p>
+      <p class="font-serif italic text-sm text-stage-muted mt-1">
+        XXIV Aniversario · Función de Gala
+      </p>
+      <div class="mt-4 mb-6 flex flex-wrap items-center justify-center gap-2.5">
+        <a 
+          href="https://www.facebook.com/share/1QPXjzu9kR/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          aria-label="Facebook oficial de Xquenda"
+          class="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-stage-goldLight bg-stage-gold/5 hover:bg-stage-gold/15 border border-stage-gold/30 px-4 py-2 rounded-full transition"
+        >
+          <svg class="w-3.5 h-3.5 text-stage-gold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+          </svg>
+          <span>Xquenda</span>
+        </a>
+        <a 
+          href="https://www.instagram.com/xquendagrupofolklorico/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          aria-label="Instagram oficial de Xquenda"
+          class="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-stage-goldLight bg-stage-gold/5 hover:bg-stage-gold/15 border border-stage-gold/30 px-4 py-2 rounded-full transition"
+        >
+          <svg class="w-3.5 h-3.5 text-stage-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@xquendagrupofolklorico</span>
+        </a>
+      </div>
+      <div class="h-1 bg-gradient-to-r from-stage-carmin via-stage-gold to-stage-carmin rounded-full opacity-80"></div>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navBar = document.querySelector('nav');
+      const sections = document.querySelectorAll('.region-card');
+      const navLinks = document.querySelectorAll('.nav-pill');
+
+      const activeClasses = ['bg-stage-gold', 'text-stage-bg', 'border-stage-gold'];
+      const inactiveClasses = ['bg-stage-card', 'text-stage-muted', 'border-stage-gold/20'];
+
+      let currentActiveId = 'guerrero';
+      let isClickScrolling = false;
+      let scrollLockTimer = null;
+
+      // Centra la píldora activa únicamente en eje horizontal sin afectar el scroll vertical
+      const centerPillHorizontally = (link) => {
+        if (!navBar || !link) return;
+        const targetLeft = link.offsetLeft - (navBar.clientWidth / 2) + (link.offsetWidth / 2);
+        navBar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      };
+
+      const setActivePill = (id) => {
+        if (!id || id === currentActiveId) return;
+        currentActiveId = id;
+
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === `#${id}`;
+          if (isMatch) {
+            link.classList.remove(...inactiveClasses);
+            link.classList.add(...activeClasses);
+            centerPillHorizontally(link);
+          } else {
+            link.classList.remove(...activeClasses);
+            link.classList.add(...inactiveClasses);
+          }
+        });
+      };
+
+      // Al tocar un estado en el top bar, desplaza la tarjeta exactamente al tope debajo del menú
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href').substring(1);
+          const targetSection = document.getElementById(targetId);
+          if (!targetSection) return;
+
+          e.preventDefault();
+
+          // Bloquea temporalmente el detector de scroll para evitar saltos intermedios
+          isClickScrolling = true;
+          clearTimeout(scrollLockTimer);
+          scrollLockTimer = setTimeout(() => {
+            isClickScrolling = false;
+          }, 800);
+
+          setActivePill(targetId);
+
+          const navHeight = navBar ? navBar.offsetHeight : 0;
+          const topPosition = targetSection.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+
+          window.scrollTo({
+            top: Math.max(0, topPosition),
+            behavior: 'smooth'
+          });
+        });
+      });
+
+      // Detecta con precisión qué tarjeta está justo debajo de la barra superior al hacer scroll manual
+      let ticking = false;
+      const updateActiveSectionOnScroll = () => {
+        if (isClickScrolling) return;
+
+        const navHeight = navBar ? navBar.offsetHeight : 0;
+        const referenceLine = navHeight + 28; // Línea de referencia justo debajo del menú
+
+        // Si llegamos al final de la página, activar el último estado (Yucatán)
+        if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 20) {
+          const lastSection = sections[sections.length - 1];
+          if (lastSection) setActivePill(lastSection.id);
+          return;
+        }
+
+        let matchedId = sections[0]?.id;
+        for (const section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= referenceLine) {
+            matchedId = section.id;
+          } else {
+            break;
+          }
+        }
+
+        if (matchedId) {
+          setActivePill(matchedId);
+        }
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveSectionOnScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
